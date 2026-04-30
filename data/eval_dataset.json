@@ -1,0 +1,282 @@
+[
+  {
+    "query_id": "Q001",
+    "query": "How many employees are in the company?",
+    "expected_sql": "SELECT COUNT(*) FROM employees;",
+    "complexity": "simple",
+    "tags": ["count", "employees"]
+  },
+  {
+    "query_id": "Q002",
+    "query": "List all employee names and their salaries.",
+    "expected_sql": "SELECT name, salary FROM employees;",
+    "complexity": "simple",
+    "tags": ["select", "employees"]
+  },
+  {
+    "query_id": "Q003",
+    "query": "What is the highest salary in the company?",
+    "expected_sql": "SELECT MAX(salary) FROM employees;",
+    "complexity": "simple",
+    "tags": ["max", "employees", "salary"]
+  },
+  {
+    "query_id": "Q004",
+    "query": "What is the lowest salary in the company?",
+    "expected_sql": "SELECT MIN(salary) FROM employees;",
+    "complexity": "simple",
+    "tags": ["min", "employees", "salary"]
+  },
+  {
+    "query_id": "Q005",
+    "query": "Show all products with their prices.",
+    "expected_sql": "SELECT product_name, unit_price FROM products;",
+    "complexity": "simple",
+    "tags": ["select", "products"]
+  },
+  {
+    "query_id": "Q006",
+    "query": "How many products are in the Electronics category?",
+    "expected_sql": "SELECT COUNT(*) FROM products WHERE category = 'Electronics';",
+    "complexity": "simple",
+    "tags": ["count", "products", "filter"]
+  },
+  {
+    "query_id": "Q007",
+    "query": "List all active employees.",
+    "expected_sql": "SELECT * FROM employees WHERE status = 'Active';",
+    "complexity": "simple",
+    "tags": ["filter", "employees", "status"]
+  },
+  {
+    "query_id": "Q008",
+    "query": "What is the average salary of all employees?",
+    "expected_sql": "SELECT AVG(salary) FROM employees;",
+    "complexity": "aggregation",
+    "tags": ["avg", "salary", "employees"]
+  },
+  {
+    "query_id": "Q009",
+    "query": "What is the total salary expenditure per department?",
+    "expected_sql": "SELECT dept_id, SUM(salary) AS total_salary FROM employees GROUP BY dept_id;",
+    "complexity": "aggregation",
+    "tags": ["sum", "group_by", "salary", "departments"]
+  },
+  {
+    "query_id": "Q010",
+    "query": "How many employees are in each department?",
+    "expected_sql": "SELECT dept_id, COUNT(*) AS employee_count FROM employees GROUP BY dept_id;",
+    "complexity": "aggregation",
+    "tags": ["count", "group_by", "departments"]
+  },
+  {
+    "query_id": "Q011",
+    "query": "What is the average unit price per product category?",
+    "expected_sql": "SELECT category, AVG(unit_price) AS avg_price FROM products GROUP BY category;",
+    "complexity": "aggregation",
+    "tags": ["avg", "group_by", "products"]
+  },
+  {
+    "query_id": "Q012",
+    "query": "What is the total sales amount per region?",
+    "expected_sql": "SELECT region, SUM(amount) AS total_sales FROM sales GROUP BY region;",
+    "complexity": "aggregation",
+    "tags": ["sum", "group_by", "sales", "region"]
+  },
+  {
+    "query_id": "Q013",
+    "query": "Which department has the highest average salary?",
+    "expected_sql": "SELECT dept_id, AVG(salary) AS avg_salary FROM employees GROUP BY dept_id ORDER BY avg_salary DESC LIMIT 1;",
+    "complexity": "aggregation",
+    "tags": ["avg", "group_by", "order_by", "limit", "salary"]
+  },
+  {
+    "query_id": "Q014",
+    "query": "What is the total revenue from all orders?",
+    "expected_sql": "SELECT SUM(total) AS total_revenue FROM orders;",
+    "complexity": "aggregation",
+    "tags": ["sum", "orders", "revenue"]
+  },
+  {
+    "query_id": "Q015",
+    "query": "How many orders were placed each year?",
+    "expected_sql": "SELECT STRFTIME('%Y', order_date) AS year, COUNT(*) AS order_count FROM orders GROUP BY year;",
+    "complexity": "aggregation",
+    "tags": ["count", "group_by", "date", "orders"]
+  },
+  {
+    "query_id": "Q016",
+    "query": "Show each employee's name along with their department name.",
+    "expected_sql": "SELECT e.name, d.name AS department_name FROM employees e JOIN departments d ON e.dept_id = d.dept_id;",
+    "complexity": "joins",
+    "tags": ["join", "employees", "departments"]
+  },
+  {
+    "query_id": "Q017",
+    "query": "List all orders with the name of the employee who placed them.",
+    "expected_sql": "SELECT o.order_id, e.name AS employee_name, o.order_date, o.total FROM orders o JOIN employees e ON o.emp_id = e.emp_id;",
+    "complexity": "joins",
+    "tags": ["join", "orders", "employees"]
+  },
+  {
+    "query_id": "Q018",
+    "query": "Show each product sold with the quantity ordered.",
+    "expected_sql": "SELECT p.product_name, SUM(oi.quantity) AS total_quantity FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name;",
+    "complexity": "joins",
+    "tags": ["join", "group_by", "products", "order_items"]
+  },
+  {
+    "query_id": "Q019",
+    "query": "Which employees made sales and what was the total amount per employee?",
+    "expected_sql": "SELECT e.name, SUM(s.amount) AS total_sales FROM sales s JOIN employees e ON s.emp_id = e.emp_id GROUP BY e.name;",
+    "complexity": "joins",
+    "tags": ["join", "group_by", "sales", "employees"]
+  },
+  {
+    "query_id": "Q020",
+    "query": "List all products ordered in each order, including the order status.",
+    "expected_sql": "SELECT o.order_id, o.status, p.product_name, oi.quantity FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id;",
+    "complexity": "joins",
+    "tags": ["join", "multi_join", "orders", "products"]
+  },
+  {
+    "query_id": "Q021",
+    "query": "Show each department location alongside the number of employees in it.",
+    "expected_sql": "SELECT d.name, d.location, COUNT(e.emp_id) AS num_employees FROM departments d LEFT JOIN employees e ON d.dept_id = e.dept_id GROUP BY d.name, d.location;",
+    "complexity": "joins",
+    "tags": ["left_join", "group_by", "departments", "employees"]
+  },
+  {
+    "query_id": "Q022",
+    "query": "Find the top 5 products by total revenue generated.",
+    "expected_sql": "SELECT p.product_name, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY revenue DESC LIMIT 5;",
+    "complexity": "complex",
+    "tags": ["join", "group_by", "order_by", "limit", "revenue", "products"]
+  },
+  {
+    "query_id": "Q023",
+    "query": "Which employees earn above the company average salary?",
+    "expected_sql": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+    "complexity": "complex",
+    "tags": ["subquery", "employees", "salary", "filter"]
+  },
+  {
+    "query_id": "Q024",
+    "query": "List all orders that have not been shipped, placed in 2024.",
+    "expected_sql": "SELECT * FROM orders WHERE status != 'Shipped' AND STRFTIME('%Y', order_date) = '2024';",
+    "complexity": "complex",
+    "tags": ["filter", "date", "orders", "status"]
+  },
+  {
+    "query_id": "Q025",
+    "query": "Which product category generates the most revenue?",
+    "expected_sql": "SELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.category ORDER BY revenue DESC LIMIT 1;",
+    "complexity": "complex",
+    "tags": ["join", "group_by", "aggregation", "products", "revenue"]
+  },
+  {
+    "query_id": "Q026",
+    "query": "Show monthly sales totals for 2024.",
+    "expected_sql": "SELECT STRFTIME('%Y-%m', sale_date) AS month, SUM(amount) AS monthly_total FROM sales WHERE STRFTIME('%Y', sale_date) = '2024' GROUP BY month ORDER BY month;",
+    "complexity": "complex",
+    "tags": ["date", "group_by", "aggregation", "sales"]
+  },
+  {
+    "query_id": "Q027",
+    "query": "Rank employees by salary within their department.",
+    "expected_sql": "SELECT name, dept_id, salary, RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS rank FROM employees;",
+    "complexity": "complex",
+    "tags": ["window_function", "rank", "partition_by", "employees"]
+  },
+  {
+    "query_id": "Q028",
+    "query": "Find departments where the average salary exceeds 85000.",
+    "expected_sql": "SELECT dept_id, AVG(salary) AS avg_salary FROM employees GROUP BY dept_id HAVING AVG(salary) > 85000;",
+    "complexity": "complex",
+    "tags": ["having", "group_by", "aggregation", "salary"]
+  },
+  {
+    "query_id": "Q029",
+    "query": "List the top 3 employees by total sales amount.",
+    "expected_sql": "SELECT e.name, SUM(s.amount) AS total FROM sales s JOIN employees e ON s.emp_id = e.emp_id GROUP BY e.name ORDER BY total DESC LIMIT 3;",
+    "complexity": "complex",
+    "tags": ["join", "group_by", "order_by", "limit", "sales"]
+  },
+  {
+    "query_id": "Q030",
+    "query": "Which products have never been ordered?",
+    "expected_sql": "SELECT p.product_name FROM products p LEFT JOIN order_items oi ON p.product_id = oi.product_id WHERE oi.item_id IS NULL;",
+    "complexity": "complex",
+    "tags": ["left_join", "null_check", "products", "orders"]
+  },
+  {
+    "query_id": "Q031",
+    "query": "How many employees are there?",
+    "expected_sql": "SELECT COUNT(*) FROM employees;",
+    "complexity": "edge_case",
+    "tags": ["edge_case", "ambiguous", "count"]
+  },
+  {
+    "query_id": "Q032",
+    "query": "Show everything.",
+    "expected_sql": "SELECT * FROM employees LIMIT 10;",
+    "complexity": "edge_case",
+    "tags": ["edge_case", "vague", "select_all"]
+  },
+  {
+    "query_id": "Q033",
+    "query": "List employees hired before 2020.",
+    "expected_sql": "SELECT name, hire_date FROM employees WHERE hire_date < '2020-01-01';",
+    "complexity": "edge_case",
+    "tags": ["filter", "date", "employees", "edge_case"]
+  },
+  {
+    "query_id": "Q034",
+    "query": "Find all orders with a NULL total.",
+    "expected_sql": "SELECT * FROM orders WHERE total IS NULL;",
+    "complexity": "edge_case",
+    "tags": ["null_check", "orders", "edge_case"]
+  },
+  {
+    "query_id": "Q035",
+    "query": "Show the employee with the longest tenure.",
+    "expected_sql": "SELECT name, hire_date FROM employees ORDER BY hire_date ASC LIMIT 1;",
+    "complexity": "edge_case",
+    "tags": ["order_by", "limit", "date", "employees", "edge_case"]
+  },
+  {
+    "query_id": "Q036",
+    "query": "What is the total number of distinct product categories?",
+    "expected_sql": "SELECT COUNT(DISTINCT category) FROM products;",
+    "complexity": "edge_case",
+    "tags": ["count", "distinct", "products", "edge_case"]
+  },
+  {
+    "query_id": "Q037",
+    "query": "Find employees whose names start with the letter A.",
+    "expected_sql": "SELECT * FROM employees WHERE name LIKE 'A%';",
+    "complexity": "edge_case",
+    "tags": ["like", "string_match", "employees", "edge_case"]
+  },
+  {
+    "query_id": "Q038",
+    "query": "What percentage of orders are in Shipped status?",
+    "expected_sql": "SELECT ROUND(100.0 * SUM(CASE WHEN status = 'Shipped' THEN 1 ELSE 0 END) / COUNT(*), 2) AS shipped_pct FROM orders;",
+    "complexity": "edge_case",
+    "tags": ["case_when", "percentage", "orders", "edge_case"]
+  },
+  {
+    "query_id": "Q039",
+    "query": "List all products that cost more than the average product price.",
+    "expected_sql": "SELECT product_name, unit_price FROM products WHERE unit_price > (SELECT AVG(unit_price) FROM products);",
+    "complexity": "edge_case",
+    "tags": ["subquery", "products", "filter", "edge_case"]
+  },
+  {
+    "query_id": "Q040",
+    "query": "Show total stock value per category (price × stock).",
+    "expected_sql": "SELECT category, SUM(unit_price * stock) AS stock_value FROM products GROUP BY category;",
+    "complexity": "edge_case",
+    "tags": ["arithmetic", "group_by", "products", "edge_case"]
+  }
+]
